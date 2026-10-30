@@ -102,6 +102,18 @@ pip install -r requirements.txt
 
 ## 5. Тестирование
 
+### 5.0. GUI на Windows (хост, для демонстрации)
+
+На Windows-хосте (без VirtualBox) можно показать все операции через интерфейс:
+
+```bat
+cd disk_load
+pip install -r requirements.txt
+run_gui.bat
+```
+
+Сценарий демо: создать флоппи → добавить `samples\hello.txt` → список → заменить на `hello2.txt` → извлечь → удалить; то же для ISO и VHD FAT.
+
 ### 5.1. Автодемо (floppy / ISO / VHD-FAT)
 
 ```bash

@@ -29,6 +29,22 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Графический интерфейс (Windows)
+
+Для демонстрации на защите:
+
+```bat
+run_gui.bat
+```
+
+или:
+
+```bash
+python -m disk_loader.gui
+```
+
+В окне можно выбрать формат (флоппи / ISO / VHD FAT / VHD NTFS) и выполнить все операции: создать образ, список файлов, извлечь, добавить, заменить, удалить.
+
 ## Быстрый старт (CLI)
 
 ```bash
