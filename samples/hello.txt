@@ -1,0 +1,2 @@
+Hello from disk_loader lab sample.
+Привет, лабораторная работа!
