@@ -45,6 +45,9 @@ python -m disk_loader.gui
 
 В окне можно выбрать формат (флоппи / ISO / VHD FAT / VHD NTFS) и выполнить все операции: создать образ, список файлов, извлечь, добавить, заменить, удалить.
 
+**Готовые образы для демо:** [samples/images/](samples/images/) — floppy / ISO / VHD-FAT / VHD-NTFS.  
+**Пошаговый сценарий защиты (GUI):** [docs/DEMO.md](docs/DEMO.md).
+
 ## Быстрый старт (CLI)
 
 ```bash
@@ -87,17 +90,32 @@ python scripts/demo_all.py
 
 Создаёт образы и прогоняет операции create / add / list / extract / replace / delete для floppy, ISO и VHD-FAT.
 
+Пересборка готовых образов в `samples/images/`:
+
+```bash
+python scripts/make_demo_images.py
+python scripts/build_ntfs_demo.py
+```
+
 ## Структура проекта
 
 ```
-disk_loader/          # пакет Python
-  cli.py              # argparse CLI
-  fat_ops.py          # floppy + VHD FAT (FATtools)
-  iso_ops.py          # ISO (pycdlib)
-  ntfs_ops.py         # VHD NTFS (+ монтирование)
-scripts/demo_all.py   # автодемо
-samples/              # тестовые файлы
-docs/VIRTUALBOX.md    # инструкция по VirtualBox
+disk_loader/              # пакет Python
+  cli.py                  # argparse CLI
+  gui.py                  # tkinter GUI (Windows)
+  fat_ops.py              # floppy + VHD FAT (FATtools)
+  iso_ops.py              # ISO (pycdlib)
+  ntfs_ops.py             # VHD NTFS (+ монтирование)
+scripts/
+  demo_all.py             # автодемо CLI
+  make_demo_images.py     # готовые floppy/ISO/FAT (+ stub NTFS)
+  build_ntfs_demo.py      # NTFS через WSL mkntfs/ntfscp
+samples/
+  hello.txt, hello2.txt   # файлы для add/replace на защите
+  images/                 # готовые демо-образы (.img/.iso/.vhd)
+docs/
+  DEMO.md                 # сценарий демонстрации GUI
+  VIRTUALBOX.md           # инструкция по VirtualBox
 ```
 
 ## Запуск в VirtualBox

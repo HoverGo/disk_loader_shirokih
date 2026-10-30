@@ -6,13 +6,31 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 demos/workdir/
-*.img
-*.iso
-*.vhd
-!samples/**
+demos/*.img
+demos/*.iso
+demos/*.vhd
+*.pyc
 .DS_Store
 Thumbs.db
 pip_out.txt
 pip2.txt
 fattools_pip.txt
 agent-tools/
+
+# рабочие образы вне samples/images игнорируем
+/*.img
+/*.iso
+/*.vhd
+/demos/**/*.img
+/demos/**/*.iso
+/demos/**/*.vhd
+
+# готовые демо-образы в репозитории (бинарники .img/.iso/.vhd коммитим)
+!samples/images/
+!samples/images/**
+
+# временные файлы сборки NTFS и deb-пакеты
+samples/images/.ntfs_work/
+**/.ntfs_work/
+*.deb
+ntfs-3g_*.deb

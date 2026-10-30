@@ -1,0 +1,2 @@
+NTFS готов, файлы внутри образа.
+Содержимое: data.bin, info.txt, readme.txt

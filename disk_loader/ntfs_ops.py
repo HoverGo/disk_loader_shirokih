@@ -81,8 +81,11 @@ def list_files(image: str | os.PathLike[str]) -> List[str]:
     finally:
         try:
             Volume.vclose(root)
-        except Exception:
-            root.close()
+        except BaseException:
+            try:
+                root.close()
+            except BaseException:
+                pass
 
 
 def extract_all(image: str | os.PathLike[str], dest: str | os.PathLike[str]) -> Path:
