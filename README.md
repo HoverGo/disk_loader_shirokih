@@ -13,37 +13,26 @@
 
 - Python 3.10+ (рекомендуется 3.11–3.12 в VirtualBox)
 - Зависимости из `requirements.txt`
+- Запуск через `make` (`Makefile`; на Windows без GNU Make — `make.cmd`)
 
-## Установка
+## Установка и запуск (UI)
 
-```bash
-cd disk_loader_shirokih   # или disk_load
-python -m venv .venv
-
-# Linux / macOS
-source .venv/bin/activate
-
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-```
-
-## Графический интерфейс (Windows)
-
-Для демонстрации на защите:
-
-```bat
-run_gui.bat
-```
-
-или:
+Работа с образами — через **графический интерфейс** (создание, список, извлечение, add/replace/delete).
 
 ```bash
-python -m disk_loader.gui
+cd disk_loader_shirokih
+
+make install    # один раз: зависимости
+make exe         # один раз: собрать dist/DiskLoader.exe
+make run        # открыть UI (то же, что просто make)
 ```
 
-В окне можно выбрать формат (флоппи / ISO / VHD FAT / VHD NTFS) и выполнить все операции: создать образ, список файлов, извлечь, добавить, заменить, удалить.
+На Windows в PowerShell: `.\make install`, `.\make exe`, `.\make run`.  
+В cmd: `make run` (через `make.cmd`). Без make: `dist\DiskLoader.exe` или `run_gui.bat`.
+
+В окне: выбрать формат (флоппи / ISO / VHD FAT / VHD NTFS) → указать файл образа → операции.
+
+`make demo` — только автопроверка в консоли, **без UI**.
 
 **Готовые образы для демо:** [samples/images/](samples/images/) — floppy / ISO / VHD-FAT / VHD-NTFS.  
 **Пошаговый сценарий защиты (GUI):** [docs/DEMO.md](docs/DEMO.md).
@@ -85,7 +74,8 @@ python -m disk_loader vhd-ntfs create demos/disk_ntfs.vhd --size-mb 100 --no-for
 ## Демонстрационный скрипт
 
 ```bash
-python scripts/demo_all.py
+make demo
+# или: python scripts/demo_all.py
 ```
 
 Создаёт образы и прогоняет операции create / add / list / extract / replace / delete для floppy, ISO и VHD-FAT.
@@ -93,13 +83,15 @@ python scripts/demo_all.py
 Пересборка готовых образов в `samples/images/`:
 
 ```bash
-python scripts/make_demo_images.py
-python scripts/build_ntfs_demo.py
+make images
+make images-ntfs
+# или: python scripts/make_demo_images.py && python scripts/build_ntfs_demo.py
 ```
 
 ## Структура проекта
 
 ```
+Makefile / make.cmd       # цели install / gui / demo / …
 disk_loader/              # пакет Python
   cli.py                  # argparse CLI
   gui.py                  # tkinter GUI (Windows)
@@ -116,6 +108,7 @@ samples/
 docs/
   DEMO.md                 # сценарий демонстрации GUI
   VIRTUALBOX.md           # инструкция по VirtualBox
+run_gui.bat               # ярлык GUI без make
 ```
 
 ## Запуск в VirtualBox

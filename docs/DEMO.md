@@ -8,20 +8,25 @@
 2. Установите зависимости (один раз):
 
 ```bat
-python -m pip install -r requirements.txt
+make install
 ```
 
-3. Запустите GUI:
+PowerShell: `.\make install`. Без make: `python -m pip install -r requirements.txt`.
+
+3. Запустите UI:
 
 ```bat
-run_gui.bat
+make run
 ```
 
-или:
+Или один раз соберите `.exe`:
 
 ```bat
-python -m disk_loader.gui
+make exe
+make run
 ```
+
+PowerShell: `.\make run` / `.\make exe`. Альтернатива: `dist\DiskLoader.exe` или `run_gui.bat`.
 
 4. В окне слева выберите **формат**, справа укажите путь к образу и рабочую папку для извлечения.
 
@@ -98,7 +103,7 @@ python -m disk_loader vhd-ntfs extract samples/images/demo_ntfs.vhd demos/workdi
 
 ## Рекомендуемый порядок на защите (~5–7 минут)
 
-1. Запустить `run_gui.bat`.
+1. Запустить `make run` (или `dist\DiskLoader.exe` / `run_gui.bat`).
 2. Пройти **флоппи** (list → extract → add → replace → delete).
 3. Кратко **ISO** (list → add → delete).
 4. **VHD FAT** (list → extract → add).
@@ -109,8 +114,8 @@ python -m disk_loader vhd-ntfs extract samples/images/demo_ntfs.vhd demos/workdi
 ## Пересборка демо-образов
 
 ```bat
-python scripts/make_demo_images.py
-python scripts/build_ntfs_demo.py
+make images
+make images-ntfs
 ```
 
 - `make_demo_images.py` — floppy / ISO / VHD-FAT (+ попытка NTFS через Windows).
